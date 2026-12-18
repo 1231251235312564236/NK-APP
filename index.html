@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nk-detailing</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--ink:#1a1a1a;--mut:#6b6b6b;--line:#dcdcd8;--acc:#1f3a5f;--acct:#fff;--ok:#1f7a4d;--bad:#b3261e;--warn:#9a6700}
+@media (prefers-color-scheme:dark){:root{--bg:#121314;--card:#1c1e20;--ink:#ececea;--mut:#9a9a96;--line:#33363a;--acc:#6fa0d8;--acct:#0b1622;--ok:#58c08a;--bad:#f2766d;--warn:#e0b04a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:720px;margin:0 auto;padding:12px 12px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:0}
+label.f{display:block;margin:0 0 10px}
+label.f>span{display:block;font-size:12px;color:var(--mut);margin:0 0 3px}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],input[type=number],input[type=search],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 11px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button.pri{background:var(--acc);color:var(--acct);border-color:var(--acc);font-weight:600}
+button.bad{color:var(--bad)}
+button.sm{min-height:36px;padding:6px 10px;font-size:14px}
+button:disabled{opacity:.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px}
+.chip{font-size:13px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);min-height:0}
+.list a,.list .it{display:flex;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;color:inherit;text-decoration:none}
+.list .it:last-child{border-bottom:0}
+.mut{color:var(--mut);font-size:13px}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.bad{color:var(--bad);border-color:var(--bad)}.pill.warn{color:var(--warn);border-color:var(--warn)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;border:0;background:none;font-size:14px;color:var(--mut)}
+nav.tabs button.on{color:var(--acc);font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;background:var(--bg);font-size:14px;padding:8px 6px}
+.seg button.on{background:var(--acc);color:var(--acct);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);min-height:120px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-size:13px}
+.thumbs{display:flex;gap:4px;flex-wrap:wrap}
+.thumbs img{width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:pointer}
+.tile .acts{display:flex;gap:4px;margin-top:auto}
+.tile .acts button{flex:1;min-height:36px;padding:4px;font-size:15px}
+.car{position:relative;max-width:240px;margin:0 auto;cursor:crosshair;touch-action:manipulation}
+.car svg{display:block;width:100%;height:auto}
+.pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;pointer-events:none}
+.sum{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding-top:8px;border-top:1px solid var(--line)}
+.svc{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.svc input[type=checkbox],.chk input{width:22px;height:22px;flex:none}
+.svc .pr{width:96px;flex:none}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.sig{border:1px dashed var(--line);border-radius:10px;padding:8px;text-align:center;background:#fff;min-height:70px}
+.sig img{max-width:100%;max-height:90px}
+.ov{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.ov .box{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:420px}
+.ov.light{background:rgba(0,0,0,.92);flex-direction:column;gap:10px}
+.ov.light img{max-width:100%;max-height:75vh;border-radius:8px}
+.signov{position:fixed;inset:0;z-index:200;background:#fff;color:#111;display:flex;flex-direction:column}
+.signov .bar{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid #ccc}
+.signov .bar b{flex:1;font-size:15px}
+.signov button{background:#f2f2f2;color:#111;border-color:#ccc}
+.signov button.pri{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+.signov canvas{flex:1;touch-action:none;width:100%;display:block}
+.signov .line{position:absolute;left:5%;right:5%;bottom:22%;border-bottom:2px solid #999;pointer-events:none}
+.signov .hint{position:absolute;left:5%;bottom:calc(22% - 24px);color:#888;font-size:13px;pointer-events:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:#222;color:#fff;padding:10px 14px;border-radius:10px;z-index:300;max-width:90%;font-size:14px;display:none}
+.empty{text-align:center;color:var(--mut);padding:28px 10px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat div{background:var(--bg);border-radius:10px;padding:10px 4px}.stat b{display:block;font-size:17px}.stat span{font-size:11px;color:var(--mut)}
+</style>
+<header class="top"><h1 id="title">nk-detailing</h1><span id="hdr"></span></header>
+<main id="main"><div class="empty">Lade Daten …</div></main>
+<nav class="tabs"><button id="tabC" class="on">Kunden</button><button id="tabO">Aufträge</button></nav>
+<div id="toast"></div>
+<input type="file" id="fcam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fgal" accept="image/*" multiple hidden>
+<script>
+const LOGO="data:image/png;base64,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";
+const AREAS=[['front','Front gesamt','Von vorne, Fahrzeug mittig im Bild'],['haube','Motorhaube','Lack, Steinschläge, Dellen'],['sv','Stoßstange vorne','Lack, Spoilerlippe, Kennzeichenbereich'],['scheibe','Windschutzscheibe','Steinschläge, Risse'],['links','Fahrerseite gesamt','Ganze Seite mit etwas Abstand'],['fvl','Felge vorne links','Bordsteinschäden, Zustand'],['tvl','Tür vorne links','Kratzer, Dellen'],['thl','Tür hinten links','Kratzer, Dellen'],['dach','Dach','Lack, Steinschläge, Dellen'],['fhl','Felge hinten links','Bordsteinschäden, Zustand'],['heck','Heck gesamt','Von hinten, Fahrzeug mittig im Bild'],['sh','Stoßstange hinten','Lack, Kratzer, Parksensoren'],['kofferraum','Kofferraum','Zustand innen, Besonderheiten'],['rechts','Beifahrerseite gesamt','Ganze Seite mit etwas Abstand'],['fhr','Felge hinten rechts','Bordsteinschäden, Zustand'],['thr','Tür hinten rechts','Kratzer, Dellen'],['tvr','Tür vorne rechts','Kratzer, Dellen'],['fvr','Felge vorne rechts','Bordsteinschäden, Zustand'],['tacho','Kilometerstand','Tacho bei eingeschalteter Zündung, Warnleuchten sichtbar'],['innenv','Innenraum vorne','Sitze, Armaturen, Fußraum, Lenkrad'],['innenh','Innenraum hinten','Rückbank, Fußraum, Verschmutzungen'],['sonst','Weitere Fotos','Alles Besondere'],['felgen','Felgen (alt)','',true]];
+const STATUS=['Angefragt','Termin steht','Abgeholt','In Arbeit','Zurückgegeben','Bezahlt'];
+const TXT_FAHR='Ich gestatte Herrn Piet Noack ausdrücklich, mein oben genanntes Fahrzeug für die Abholung, die Aufbereitung und die Rückgabe zu führen. Die Erlaubnis gilt nur für diesen Auftrag und für die Fahrten zwischen meinem Standort und dem Aufbereitungsort.';
+const TXT_HAFT=['Schäden, die Herr Noack beim Führen des Fahrzeugs an meinem Fahrzeug verursacht, sind über seine Betriebshaftpflichtversicherung abgesichert.','Schäden an fremden Fahrzeugen oder Personen regelt wie bei jedem Unfall die Kfz-Haftpflichtversicherung meines Fahrzeugs. Herr Noack ist dabei als berechtigter Fahrer mitversichert.','Mir wurde erklärt, dass meine Kfz-Versicherung im Schadenfall eine Rückstufung (Schadenfreiheitsklasse) vornehmen kann. Hat mein Vertrag einen eingeschränkten Fahrerkreis, kann mein Versicherer im Schadenfall außerdem Beitragsnachzahlung oder eine Vertragsstrafe verlangen. Ich kann meinen Versicherer vorab informieren.','Eine Haftung für Gegenstände und Wertsachen im Fahrzeug besteht nicht. Ich habe Wertsachen entnommen.'];
+const TXT_ZUSTAND='Der oben beschriebene Zustand ist richtig wiedergegeben. Der Kunde versichert, dass ihm keine nicht genannten Schäden oder Mängel bekannt sind. Verschweigt er bekannte Mängel, entfällt eine Haftung für diese. Ist der Zustand wegen Verschmutzung, Nässe oder Dunkelheit nur eingeschränkt beurteilbar, wird dies vermerkt.';
+
+
+const NK=(()=>{let idb;const subs=[],cache=new Map(),urls=new Map();
+const rq=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
+const wr=(n,fn)=>new Promise((a,b)=>{const t=idb.transaction(n,'readwrite');fn(t.objectStore(n));t.oncomplete=()=>a();t.onerror=()=>b(t.error);t.onabort=()=>b(t.error)});
+const snap=p=>({docs:[...cache.entries()].filter(([k])=>k.startsWith(p+'/')&&k.split('/').length===p.split('/').length+1).map(([k,v])=>({id:k.split('/').pop(),data:()=>v,exists:true,metadata:{fromCache:false}})),metadata:{fromCache:false}});
+const fire=e=>e.cb(snap(e.path));
+async function open(){idb=await new Promise((res,rej)=>{const r=indexedDB.open('nk-detailing',1);r.onupgradeneeded=()=>{r.result.createObjectStore('docs');r.result.createObjectStore('blobs')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+ const st=idb.transaction('docs').objectStore('docs');const ks=await rq(st.getAllKeys()),vs=await rq(st.getAll());ks.forEach((k,i)=>cache.set(k,vs[i]));
+ const sb=idb.transaction('blobs').objectStore('blobs');const bk=await rq(sb.getAllKeys()),bv=await rq(sb.getAll());bk.forEach((k,i)=>urls.set(k,URL.createObjectURL(bv[i])));
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ return {collection:p=>({onSnapshot(cb){const e={path:p,cb};subs.push(e);setTimeout(()=>fire(e),0);return()=>{const i=subs.indexOf(e);if(i>=0)subs.splice(i,1)}}}),doc:k=>({set:async d=>{const body=JSON.parse(JSON.stringify(d));await wr('docs',s=>s.put(body,k));cache.set(k,body);subs.forEach(fire)},delete:async()=>{await wr('docs',s=>s.delete(k));cache.delete(k);subs.forEach(fire)}})}}
+const assets={upload:async b=>{const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await wr('blobs',s=>s.put(b,id));const u=URL.createObjectURL(b);urls.set(id,u);return {id,url:u}}};
+const dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return {status:'saved'}}};
+const blobOf=async id=>{const u=urls.get(id);return u?(await fetch(u)).blob():null};
+const putBlob=async(id,b)=>{await wr('blobs',s=>s.put(b,id));urls.set(id,URL.createObjectURL(b))};
+return {open,assets,dl,url:id=>urls.get(id)||'',blobOf,putBlob,cache,subs,fire}})();
+const S={db:null,assets:null,dl:null,cust:new Map(),ord:new Map(),view:{n:'customers'},loaded:{c:false,o:false}};
+let cur=null,curC=null,phase='pickup';
+const $=(s,r=document)=>r.querySelector(s);
+function h(t,a,...k){const e=document.createElement(t);for(const [n,v] of Object.entries(a||{})){if(n==='class')e.className=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(n==='value')e.value=v==null?'':v;else if(n==='checked')e.checked=!!v;else if(v===true)e.setAttribute(n,'');else if(v!==false&&v!=null)e.setAttribute(n,v)}for(const c of k.flat(9)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nowT=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const fd=s=>s?s.split('-').reverse().join('.'):'';
+const eur=n=>(Math.round((+n||0)*100)/100).toFixed(2).replace('.',',')+' €';
+const eurP=n=>(Math.round((+n||0)*100)/100).toFixed(2).replace('.',',')+' EUR';
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
+
+/* ---------- Speichern ---------- */
+const timers={},fns={};let chain=Promise.resolve();
+function save(coll,obj){const k=coll+'/'+obj.id;clearTimeout(timers[k]);fns[k]=()=>{delete fns[k];clearTimeout(timers[k]);const body=JSON.parse(JSON.stringify(obj));chain=chain.then(()=>S.db.doc(k).set(body)).catch(e=>toast('Speichern fehlgeschlagen: '+(e.message||e.code)))};timers[k]=setTimeout(fns[k],500)}
+function flush(){Object.values(fns).forEach(f=>f())}
+addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
+const delDoc=k=>{chain=chain.then(()=>S.db.doc(k).delete()).catch(e=>toast('Löschen fehlgeschlagen'))};
+
+/* ---------- Berechnung ---------- */
+function lines(o){const s=o.svc||{},p=o.price||{},L=[];if(s.inout)L.push(['Innen- und Außenreinigung und Pflege inkl. Hol- und Bringservice',+p.inout||0]);if(s.inn)L.push(['Innenraumreinigung und Pflege inkl. Hol- und Bringservice',+p.inn||0]);if(s.mulde)L.push(['Reinigung der Reserveradmulde',+p.mulde||0]);if(s.extra&&o.extra&&(o.extra.text||o.extra.amount))L.push([o.extra.text||'Zusatzleistung',+o.extra.amount||0]);return L}
+const total=o=>lines(o).reduce((a,l)=>a+l[1],0)-(+(o.disc&&o.disc.amount)||0);
+const custOf=o=>S.cust.get(o.cid)||{name:'(Kunde gelöscht)'};
+const payPill=o=>o.pay==='bar'||o.pay==='ueberweisung'?h('span',{class:'pill ok'},'bezahlt'):h('span',{class:'pill warn'},'offen');
+
+/* ---------- Navigation ---------- */
+function go(v){flush();cur=null;curC=null;S.view=v;try{window.claude?.hot?.snapshot?.(()=>({view:S.view}))}catch(e){}render();scrollTo(0,0)}
+function setTab(n){$('#tabC').classList.toggle('on',n==='c');$('#tabO').classList.toggle('on',n==='o')}
+$('#tabC').onclick=()=>go({n:'customers'});$('#tabO').onclick=()=>go({n:'orders'});
+function render(){const m=$('#main'),v=S.view;m.replaceChildren();$('#hdr').replaceChildren();
+ if(!S.db){m.append(h('div',{class:'empty'},'Der Speicher des Browsers ist nicht verfügbar. Bitte nicht im privaten Modus öffnen.'));return}
+ if(v.n==='customers'){setTab('c');$('#title').textContent='Kunden';vCustomers(m)}
+ else if(v.n==='orders'){setTab('o');$('#title').textContent='Aufträge';vOrders(m)}
+ else if(v.n==='customer'){setTab('c');vCustomer(m,v)}
+ else if(v.n==='order'){setTab('c');vOrder(m,v)}}
+
+/* ---------- Kundenliste ---------- */
+function vCustomers(m){const q=h('input',{type:'search',placeholder:'Kunde suchen …'}),list=h('div',{class:'list'});
+ const paint=()=>{list.replaceChildren();const t=q.value.toLowerCase();const cs=[...S.cust.values()].filter(c=>!t||(c.name||'').toLowerCase().includes(t)||(c.address||'').toLowerCase().includes(t)).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  if(!cs.length)list.append(h('div',{class:'empty'},S.cust.size?'Nichts gefunden.':'Noch keine Kunden. Lege den ersten an.'));
+  for(const c of cs){const os=[...S.ord.values()].filter(o=>o.cid===c.id);const open=os.filter(o=>o.invoiceNo&&!(o.pay==='bar'||o.pay==='ueberweisung')).length;
+   list.append(h('div',{class:'it',onclick:()=>go({n:'customer',id:c.id})},h('div',{class:'grow'},h('div',{},h('b',{},c.name||'(ohne Name)')),h('div',{class:'mut'},[c.address,os.length+' Auftrag'+(os.length===1?'':'e')].filter(Boolean).join(' · '))),open?h('span',{class:'pill warn'},open+' offen'):null,'›'))}};
+ q.oninput=paint;m.append(h('div',{class:'row',style:'margin-bottom:12px'},h('div',{class:'grow'},q),h('button',{class:'pri',onclick:newCustomer},'+ Kunde')),h('div',{class:'card'},list));paint()}
+function newCustomer(){const c={id:uid('c'),name:'',address:'',phone:'',email:'',notes:'',createdAt:Date.now()};S.cust.set(c.id,c);save('customers',c);go({n:'customer',id:c.id,isNew:true})}
+
+/* ---------- Kunde ---------- */
+function bind(obj,key,coll,type='text',extra={}){return h('input',{type,value:obj[key],...extra,oninput:e=>{obj[key]=type==='number'?(e.target.value===''?'':+e.target.value):e.target.value;save(coll,obj)}})}
+function fld(label,el){return h('label',{class:'f'},h('span',{},label),el)}
+function vCustomer(m,v){const c=S.cust.get(v.id);if(!c){go({n:'customers'});return}curC=c;$('#title').textContent=c.name||'Neuer Kunde';
+ $('#hdr').append(h('button',{class:'sm',onclick:()=>go({n:'customers'})},'‹ Zurück'));
+ m.append(h('div',{class:'card'},h('h2',{},'Kunde'),fld('Name',bind(c,'name','customers','text',{placeholder:'Vor- und Nachname',autocomplete:'off'})),fld('Anschrift',bind(c,'address','customers','text',{placeholder:'Straße, PLZ Ort'})),fld('Telefon',bind(c,'phone','customers','tel')),fld('E-Mail',bind(c,'email','customers','email')),fld('Notiz (z. B. Besonderheiten)',h('textarea',{value:c.notes,oninput:e=>{c.notes=e.target.value;save('customers',c)}}))));
+ const os=[...S.ord.values()].filter(o=>o.cid===c.id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ const l=h('div',{class:'list'});if(!os.length)l.append(h('div',{class:'mut',style:'padding:6px 0'},'Noch kein Auftrag.'));
+ for(const o of os)l.append(h('div',{class:'it',onclick:()=>go({n:'order',id:o.id})},h('div',{class:'grow'},h('b',{},fd(o.date)+' · '+(o.vehicle||'Fahrzeug')),h('div',{class:'mut'},[o.plate,o.status,o.invoiceNo?'Rechnung '+o.invoiceNo:''].filter(Boolean).join(' · '))),h('div',{},eur(total(o))),o.invoiceNo?payPill(o):null,'›'));
+ m.append(h('div',{class:'card'},h('h2',{},'Aufträge'),l,h('button',{class:'pri',style:'width:100%;margin-top:8px',onclick:()=>newOrder(c)},'+ Neuer Auftrag')));
+ const del=h('button',{class:'sm',style:'display:block;margin:18px auto 0;background:none;border:0;color:var(--mut);text-decoration:underline;min-height:0'},'Kunde löschen …');del.onclick=async()=>{if(os.length){toast('Erst die Aufträge dieses Kunden löschen.');return}if(!await confirmDel('Kunde „'+(c.name||'ohne Name')+'“ löschen?','Der Kunde und seine Daten sind danach weg.'))return;clearTimeout(timers['customers/'+c.id]);delete fns['customers/'+c.id];S.cust.delete(c.id);delDoc('customers/'+c.id);go({n:'customers'})};m.append(del)}
+
+function confirmDel(title,msg){return new Promise(res=>{const close=v=>{ov.remove();res(v)};const ov=h('div',{class:'ov'});
+ const step1=()=>{ov.replaceChildren(h('div',{class:'box'},h('h2',{style:'margin:0 0 8px;font-size:17px;color:var(--ink);text-transform:none;letter-spacing:0'},title),h('div',{class:'mut',style:'margin-bottom:14px'},msg),h('div',{class:'row'},h('button',{class:'pri grow',onclick:()=>close(false)},'Abbrechen'),h('button',{class:'bad',onclick:step2},'Weiter'))))};
+ const step2=()=>{const inp=h('input',{type:'text',placeholder:'LÖSCHEN',autocapitalize:'characters',autocomplete:'off'});const ok=h('button',{class:'bad',disabled:true,onclick:()=>close(true)},'Endgültig löschen');inp.oninput=()=>{ok.disabled=inp.value.trim().toUpperCase()!=='LÖSCHEN'};ov.replaceChildren(h('div',{class:'box'},h('h2',{style:'margin:0 0 8px;font-size:17px;color:var(--bad);text-transform:none;letter-spacing:0'},'Letzte Bestätigung'),h('div',{class:'mut',style:'margin-bottom:10px'},'Tippe LÖSCHEN, um das endgültig zu bestätigen. Das lässt sich nicht rückgängig machen.'),inp,h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'pri grow',onclick:()=>close(false)},'Abbrechen'),ok)));setTimeout(()=>inp.focus(),50)};
+ step1();document.body.append(ov)})}
+
+function gps(o,inp,quiet){if(!navigator.geolocation){if(!quiet)toast('Standort wird hier nicht unterstützt.');return}
+ navigator.geolocation.getCurrentPosition(async p=>{const a=p.coords.latitude,b=p.coords.longitude;let t=a.toFixed(5)+', '+b.toFixed(5);
+  try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=de&lat='+a+'&lon='+b,{signal:ac.signal});if(r.ok){const j=await r.json(),ad=j.address||{};const st=[ad.road,ad.house_number].filter(Boolean).join(' '),ort=[ad.postcode,ad.city||ad.town||ad.village].filter(Boolean).join(' ');const s2=[st,ort].filter(Boolean).join(', ');if(s2)t=s2}}catch(e){}
+  o.place=t;save('orders',o);if(inp&&inp.isConnected)inp.value=t;if(!quiet)toast('Standort übernommen.')},
+ ()=>{if(!quiet)toast('Standort nicht verfügbar. Bitte Standortfreigabe erlauben.')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+function placesList(c){const seen=[];for(const o of [...S.ord.values()].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)))if(o.place&&!seen.includes(o.place))seen.push(o.place);return seen}
+function newOrder(c){const pl=placesList(c);const o={id:uid('o'),cid:c.id,vehicle:'',plate:'',date:today(),time:nowT(),place:c.address||pl[0]||'',status:'Termin steht',svc:{},price:{inout:360,inn:260,mulde:10},extra:{text:'',amount:''},disc:{text:'',amount:''},pay:'offen',paidOn:'',halter:true,agb:false,vorzeitig:false,foto:false,fahr:false,photos:{pickup:{},return:{}},ph:{pickup:{},return:{}},damages:[],sigP:'',sigR:'',notes:'',createdAt:Date.now()};S.ord.set(o.id,o);save('orders',o);phase='pickup';go({n:'order',id:o.id});setTimeout(()=>gps(o,window._placeIn,true),50)}
+
+/* ---------- Aufträge gesamt ---------- */
+function vOrders(m){const os=[...S.ord.values()].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ const paid=os.filter(o=>o.pay==='bar'||o.pay==='ueberweisung').reduce((a,o)=>a+total(o),0),open=os.filter(o=>o.invoiceNo&&!(o.pay==='bar'||o.pay==='ueberweisung')).reduce((a,o)=>a+total(o),0);
+ m.append(h('div',{class:'card'},h('h2',{},'Übersicht (alle Aufträge)'),h('div',{class:'stat'},h('div',{},h('b',{},eur(paid)),h('span',{},'bezahlt')),h('div',{},h('b',{},eur(open)),h('span',{},'Rechnung offen')),h('div',{},h('b',{},eur(paid*0.2)),h('span',{},'20 % Rücklage'))),h('div',{class:'mut',style:'margin-top:8px'},'Einnahmen ohne Abzug von Ausgaben. Die Rücklage ist eine Faustregel für Steuern, kein Steuerbetrag.')));
+ const l=h('div',{class:'list'});if(!os.length)l.append(h('div',{class:'empty'},'Noch keine Aufträge.'));
+ for(const o of os)l.append(h('div',{class:'it',onclick:()=>go({n:'order',id:o.id})},h('div',{class:'grow'},h('b',{},fd(o.date)+' · '+custOf(o).name),h('div',{class:'mut'},[o.vehicle,o.plate,o.status].filter(Boolean).join(' · '))),h('div',{},eur(total(o))),o.invoiceNo?payPill(o):null));
+ m.append(h('div',{class:'card'},l));
+ const rf=h('input',{type:'file',accept:'application/json,.json',hidden:true,onchange:e=>{if(e.target.files[0])restore(e.target.files[0])}});m.append(h('div',{class:'card'},h('h2',{},'Sicherung'),h('div',{class:'mut',style:'margin-bottom:10px'},'Alle Daten liegen nur auf diesem Handy. Mach regelmäßig eine Sicherung (mit Fotos) und kopiere die Datei in die Cloud oder auf den PC.'),h('div',{class:'row'},h('button',{class:'pri grow',onclick:backup},'Sicherung erstellen'),h('button',{class:'grow',onclick:()=>rf.click()},'Sicherung einlesen')),rf))}
+async function backup(){try{toast('Sicherung wird erstellt …');const photos={};for(const o of S.ord.values())for(const ph of Object.values(o.photos||{}))for(const ids of Object.values(ph))for(const id of ids){if(photos[id])continue;const b=await NK.blobOf(id);if(b)photos[id]=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
+ await S.dl.save({filename:'nk-detailing-sicherung-'+today()+'.json',data:JSON.stringify({v:1,customers:[...S.cust.values()],orders:[...S.ord.values()],photos})});toast('Sicherung gespeichert (Ordner Downloads).')}catch(e){dlErr(e)}}
+async function restore(file){try{const j=JSON.parse(await file.text());if(!j||!j.customers||!j.orders)throw new Error('Keine gültige Sicherung');for(const [id,u] of Object.entries(j.photos||{})){await NK.putBlob(id,await (await fetch(u)).blob())}for(const c of j.customers)await S.db.doc('customers/'+c.id).set(c);for(const o of j.orders)await S.db.doc('orders/'+o.id).set(o);toast('Sicherung eingelesen.');setTimeout(()=>location.reload(),800)}catch(e){toast('Einlesen fehlgeschlagen: '+(e.message||e))}}
+function dlErr(e){if(e&&e.code==='declined')return;toast(e&&e.code==='host_unavailable'?'Speichern geht in dieser App nicht. Öffne den Link im Browser (Chrome).':'Speichern fehlgeschlagen: '+(e&&(e.message||e.code)))}
+
+/* ---------- Auftrag ---------- */
+function vOrder(m,v){const o=S.ord.get(v.id);if(!o){go({n:'orders'});return}cur=o;const c=S.cust.get(o.cid)||{};$('#title').textContent=(c.name||'Auftrag');
+ $('#hdr').append(h('button',{class:'sm',onclick:()=>go({n:'customer',id:o.cid})},'‹ Kunde'));
+ const sv=()=>save('orders',o);
+ // Kopf
+ const placeIn=h('input',{type:'text',value:o.place,placeholder:'Ort der Abholung',oninput:e=>{o.place=e.target.value;sv()}});
+ window._placeIn=placeIn;const chips=h('div',{class:'chips'},h('button',{class:'chip',onclick:()=>gps(o,placeIn,false)},'📍 Aktueller Standort'));const opts=[];if(c.address)opts.push(c.address);for(const p of placesList(c))if(!opts.includes(p))opts.push(p);
+ for(const p of opts.slice(0,5))chips.append(h('button',{class:'chip',onclick:()=>{o.place=p;placeIn.value=p;sv()}},p.length>34?p.slice(0,32)+'…':p));
+ m.append(h('div',{class:'card'},h('h2',{},'Auftrag'),
+  h('div',{class:'row'},h('div',{class:'grow'},fld('Fahrzeug',bind(o,'vehicle','orders','text',{placeholder:'z. B. Mercedes S-Klasse W222'}))),h('div',{style:'width:130px'},fld('Kennzeichen',bind(o,'plate','orders','text',{placeholder:'SN-XX 123'})))),
+  h('div',{class:'row'},h('div',{class:'grow'},fld('Datum',bind(o,'date','orders','date'))),h('div',{class:'grow'},fld('Uhrzeit',bind(o,'time','orders','time')))),
+  fld('Ort',placeIn),chips,
+  fld('Status',h('select',{onchange:e=>{o.status=e.target.value;sv()}},STATUS.map(s=>h('option',{value:s,selected:o.status===s},s)))),
+  h('div',{class:'mut'},'Datum, Uhrzeit und Ort (GPS) sind mit jetzt vorausgefüllt. Der Ort lässt sich ändern oder neu per GPS holen.')));
+ // Fotos
+ const ph=h('div');m.append(ph);paintPhotos(ph,o);
+ // Leistungen
+ const totEl=h('b',{},eur(total(o)));const upd=()=>{totEl.textContent=eur(total(o));sv()};
+ const svcRow=(key,label,pk,ph0)=>h('div',{class:'svc'},h('input',{type:'checkbox',checked:!!(o.svc||{})[key],onchange:e=>{o.svc[key]=e.target.checked;upd()}}),h('div',{class:'grow'},label),h('input',{class:'pr',type:'number',inputmode:'decimal',step:'0.01',placeholder:ph0||'Preis',value:(o.price||{})[pk],oninput:e=>{o.price[pk]=e.target.value===''?'':+e.target.value;upd()}}));
+ const paySeg=h('div',{class:'seg'});const paintPay=()=>{paySeg.replaceChildren(...[['offen','Offen'],['bar','Bar bezahlt'],['ueberweisung','Überwiesen']].map(([k,l])=>h('button',{class:o.pay===k?'on':'',onclick:()=>{o.pay=k;if(k!=='offen'&&!o.paidOn)o.paidOn=today();if(k==='offen')o.paidOn='';sv();paintPay();paidIn.value=o.paidOn;paidRow.style.display=k==='offen'?'none':''}},l)))};
+ const paidIn=h('input',{type:'date',value:o.paidOn,oninput:e=>{o.paidOn=e.target.value;sv()}});const paidRow=h('div',{style:o.pay==='offen'?'display:none':''},fld('Bezahlt am',paidIn));paintPay();
+ m.append(h('div',{class:'card'},h('h2',{},'Leistungen und Zahlung'),
+  svcRow('inout','Innen- und Außenreinigung und Pflege','inout'),svcRow('inn','Innenraumreinigung und Pflege','inn'),svcRow('mulde','Reserveradmulde','mulde'),
+  h('div',{class:'svc'},h('input',{type:'checkbox',checked:!!o.svc.extra,onchange:e=>{o.svc.extra=e.target.checked;upd()}}),h('input',{type:'text',class:'grow',placeholder:'Zusatzleistung / Aufpreis (Text)',value:o.extra.text,oninput:e=>{o.extra.text=e.target.value;upd()}}),h('input',{class:'pr',type:'number',inputmode:'decimal',step:'0.01',placeholder:'Preis',value:o.extra.amount,oninput:e=>{o.extra.amount=e.target.value===''?'':+e.target.value;upd()}})),
+  h('div',{class:'svc'},h('span',{style:'width:22px'}),h('input',{type:'text',class:'grow',placeholder:'Rabatt / Nachlass (Text)',value:o.disc.text,oninput:e=>{o.disc.text=e.target.value;upd()}}),h('input',{class:'pr',type:'number',inputmode:'decimal',step:'0.01',placeholder:'− Betrag',value:o.disc.amount,oninput:e=>{o.disc.amount=e.target.value===''?'':+e.target.value;upd()}})),
+  h('div',{class:'sum'},h('span',{},'Gesamt (Festpreis)'),totEl),h('div',{class:'mut',style:'margin:6px 0 12px'},'Kleinunternehmer nach § 19 UStG, keine Umsatzsteuer.'),
+  h('div',{class:'mut',style:'margin-bottom:4px'},'Zahlung'),paySeg,h('div',{style:'height:10px'}),paidRow));
+ // Einwilligungen
+ const ck=(key,label)=>h('label',{class:'chk'},h('input',{type:'checkbox',checked:!!o[key],onchange:e=>{o[key]=e.target.checked;sv()}}),h('span',{},label));
+ m.append(h('div',{class:'card'},h('h2',{},'Haken für das Protokoll'),
+  ck('halter','Kunde ist Halter des Fahrzeugs (sonst Vollmacht des Halters beilegen)'),
+  ck('agb','AGB und Widerrufsbelehrung vor Vertragsschluss erhalten, gelesen und akzeptiert'),
+  ck('vorzeitig','Kunde verlangt ausdrücklich Beginn vor Ablauf der Widerrufsfrist (Widerrufsrecht erlischt bei vollständiger Leistung)'),
+  ck('fahr','Fahrerlaubnis erteilt (Abschnitt 3 und Haftungshinweise 4 gelesen)'),
+  ck('foto','Fotos ohne erkennbares Kennzeichen dürfen zu Werbezwecken verwendet werden (freiwillig)')));
+ // Unterschriften
+ const sigBox=(key,label)=>{const box=h('div',{class:'sig'});const paint=()=>{box.replaceChildren(o[key]?h('img',{src:o[key],alt:'Unterschrift'}):h('span',{class:'mut'},'Noch keine Unterschrift'))};paint();
+  return h('div',{style:'margin-bottom:12px'},h('div',{class:'mut',style:'margin-bottom:4px'},label),box,h('div',{class:'row',style:'margin-top:6px'},h('button',{class:'pri grow',onclick:async()=>{const r=await signPad(label+' – '+(c.name||''));if(r){o[key]=r;sv();paint()}}},o[key]?'Neu unterschreiben (Vollbild)':'Unterschreiben (Vollbild)'),o[key]?h('button',{class:'bad',onclick:()=>{o[key]='';sv();paint()}},'Löschen'):null))};
+ m.append(h('div',{class:'card'},h('h2',{},'Unterschriften des Kunden'),sigBox('sigP','Bei Abholung (Auftrag, Fahrerlaubnis, Zustand)'),sigBox('sigR','Bei Rückgabe (Zustand geprüft)')));
+ // Dokumente
+ const inv=h('div');const paintInv=()=>{inv.replaceChildren(o.invoiceNo?h('div',{class:'mut',style:'margin-bottom:8px'},'Rechnung '+o.invoiceNo+' vom '+fd(o.invoiceDate)):h('div',{class:'mut',style:'margin-bottom:8px'},'Noch keine Rechnungsnummer vergeben. Sie wird beim ersten Erstellen automatisch vergeben.'),
+  h('div',{class:'row'},h('button',{class:'pri grow',onclick:async()=>{if(!o.invoiceNo){if(!lines(o).length){toast('Bitte zuerst eine Leistung ankreuzen.');return}o.invoiceNo=nextInv();o.invoiceDate=today();sv();paintInv()}await pdfInvoice(o)}},o.invoiceNo?'Rechnung als PDF':'Rechnung erstellen (PDF)'),h('button',{class:'grow',onclick:()=>pdfProtocol(o)},'Protokoll als PDF')))};paintInv();
+ m.append(h('div',{class:'card'},h('h2',{},'Dokumente zum Ausdrucken'),inv,!S.dl?h('div',{class:'mut',style:'margin-top:8px'},'PDF-Speichern ist nicht verfügbar.'):null));
+ // Notiz + Löschen
+ m.append(h('div',{class:'card'},h('h2',{},'Notizen'),h('textarea',{value:o.notes,placeholder:'Dauer, Material, Besonderheiten …',oninput:e=>{o.notes=e.target.value;sv()}})));
+ const del=h('button',{class:'sm',style:'display:block;margin:18px auto 0;background:none;border:0;color:var(--mut);text-decoration:underline;min-height:0'},'Auftrag löschen …');del.onclick=async()=>{if(!await confirmDel('Auftrag vom '+fd(o.date)+' löschen?','Fotos, Schäden, Unterschriften und Rechnungsdaten dieses Auftrags gehen verloren.'))return;clearTimeout(timers['orders/'+o.id]);delete fns['orders/'+o.id];S.ord.delete(o.id);delDoc('orders/'+o.id);go({n:'customer',id:o.cid})};m.append(del)}
+function nextInv(){const y=new Date().getFullYear();let mx=0;for(const o of S.ord.values()){const m=/^(\d{4})-(\d+)$/.exec(o.invoiceNo||'');if(m&&+m[1]===y)mx=Math.max(mx,+m[2])}return y+'-'+String(mx+1).padStart(3,'0')}
+
+/* ---------- Fotos & Schäden ---------- */
+const photoUrl=id=>NK.url(id);
+function paintPhotos(box,o){const keep=scrollY;box.replaceChildren();o.photos=o.photos||{pickup:{},return:{}};o.ph=o.ph||{pickup:{},return:{}};o.photos[phase]=o.photos[phase]||{};o.ph[phase]=o.ph[phase]||{};const P=o.photos[phase],M=o.ph[phase];const sv=()=>save('orders',o);
+ const seg=h('div',{class:'seg',style:'margin-bottom:12px'},[['pickup','Abholung'],['return','Rückgabe']].map(([k,l])=>h('button',{class:phase===k?'on':'',onclick:()=>{phase=k;paintPhotos(box,o)}},l)));
+ const grid=h('div',{class:'grid'});
+ for(const [k,l] of AREAS.filter(a=>!a[3]||((P[a[0]]||[]).length))){const ids=P[k]||[];const th=h('div',{class:'thumbs'},ids.map(id=>h('img',{src:photoUrl(id),alt:l,loading:'lazy',onclick:()=>lightbox(id,()=>{P[k]=(P[k]||[]).filter(x=>x!==id);sv();paintPhotos(box,o)})})));
+  grid.append(h('div',{class:'tile'},h('b',{},l+(ids.length?' ('+ids.length+')':'')),th,h('div',{class:'acts'},h('button',{title:'Foto aufnehmen',onclick:()=>pick('fcam',o,k,box)},'📷'),h('button',{title:'Aus Galerie',onclick:()=>pick('fgal',o,k,box)},'🖼'))))}
+ const meta=h('div',{class:'row',style:'margin:12px 0 4px'},h('div',{class:'grow'},fld('Kilometerstand',h('input',{type:'text',inputmode:'numeric',value:M.km||'',oninput:e=>{M.km=e.target.value;sv()}}))),phase==='pickup'?h('div',{class:'grow'},fld('Tankstand',h('input',{type:'text',value:M.tank||'',placeholder:'z. B. 1/2',oninput:e=>{M.tank=e.target.value;sv()}}))):null);
+ const sonst=fld(phase==='pickup'?'Sonstiges (Schlüssel, Zubehör, Raucher, Tierhaare, Sicht eingeschränkt)':'Beanstandungen bei Rückgabe',h('textarea',{value:M.text||'',oninput:e=>{M.text=e.target.value;sv()}}));
+ box.append(h('div',{class:'card'},h('h2',{},'Fotos und Zustand'),seg,h('button',{class:'pri',style:'width:100%;margin-bottom:12px',onclick:()=>runde(o,box)},'📸 Foto-Runde starten ('+(phase==='pickup'?'Abholung':'Rückgabe')+')'),grid,meta,sonst,h('div',{class:'mut',style:'margin:2px 0 10px'},'Fotos werden verkleinert gespeichert (längste Seite 1600 px).'),carSketch(o,box)));scrollTo(0,keep)}
+
+function runde(o,box){if(!S.assets){toast('Foto-Speicher ist hier nicht verfügbar.');return}const ph=phase,steps=AREAS.filter(a=>!a[3]);let i=0;const pend=[];o.photos[ph]=o.photos[ph]||{};
+ const inp=h('input',{type:'file',accept:'image/*',capture:'environment',hidden:true});
+ const prog=h('div',{class:'mut'}),title=h('div',{style:'font-size:28px;font-weight:700;line-height:1.15'}),hint=h('div',{class:'mut',style:'font-size:15px'}),cnt=h('div',{class:'mut'}),fill=h('div',{style:'height:100%;background:var(--acc);width:0'}),stat=h('div',{class:'mut'});
+ const cam=h('button',{class:'pri',style:'width:100%;min-height:96px;font-size:22px'},'📷 Foto aufnehmen'),back=h('button',{class:'grow'},'‹ Zurück'),skip=h('button',{class:'grow'},'Überspringen ›'),end=h('button',{style:'width:100%'},'Runde beenden');
+ const ov=h('div',{class:'ov',style:'align-items:stretch;padding:0'},h('div',{class:'box',style:'max-width:none;border-radius:0;display:flex;flex-direction:column;gap:14px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow:auto'},prog,h('div',{style:'height:6px;background:var(--line);border-radius:4px;overflow:hidden'},fill),h('div',{style:'margin-top:18px'},title,hint),cnt,cam,h('div',{class:'row'},back,skip),stat,h('div',{style:'margin-top:auto'},end)),inp);
+ const paint=()=>{const [k,l,hi]=steps[i];prog.textContent='Schritt '+(i+1)+' von '+steps.length+' · '+(ph==='pickup'?'Abholung':'Rückgabe');fill.style.width=((i)/steps.length*100)+'%';title.textContent=l;hint.textContent=hi;const n=(o.photos[ph][k]||[]).length;cnt.textContent=n?n+' Foto'+(n>1?'s':'')+' in diesem Bereich (noch eins möglich)':'Noch kein Foto in diesem Bereich';back.disabled=i===0;skip.textContent=i===steps.length-1?'Fertig':'Überspringen ›'};
+ const finish=async()=>{stat.textContent='Speichere Fotos …';await Promise.allSettled(pend);ov.remove();if(cur===o&&box.isConnected)paintPhotos(box,o);toast('Foto-Runde beendet.')};
+ const next=()=>{if(i<steps.length-1){i++;paint()}else finish()};
+ cam.onclick=()=>{inp.value='';inp.click()};back.onclick=()=>{if(i>0){i--;paint()}};skip.onclick=next;end.onclick=finish;
+ inp.onchange=()=>{const files=[...inp.files];if(!files.length)return;const k=steps[i][0];for(const f of files){const p=(async()=>{try{const b=await shrink(f);const r=await S.assets.upload(b);o.photos[ph][k]=[...(o.photos[ph][k]||[]),r.id];save('orders',o)}catch(err){toast('Foto fehlgeschlagen: '+(err.message||err.code||err))}})();pend.push(p);p.then(()=>{const n=pend.length;stat.textContent=''})}stat.textContent='Foto wird gespeichert …';next()};
+ document.body.append(ov);paint()}
+let target=null;function pick(id,o,area,box){if(!S.assets){toast('Foto-Speicher ist hier nicht verfügbar.');return}target={o,area,box};$('#'+id).value='';$('#'+id).click()}
+async function shrink(f){const bm=await createImageBitmap(f,{imageOrientation:'from-image'});const sc=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+async function onFiles(e){const files=[...e.target.files];if(!files.length||!target)return;const {o,area,box}=target;const ph=phase;toast('Lade '+files.length+' Foto'+(files.length>1?'s':'')+' hoch …');let n=0;
+ for(const f of files){try{const b=await shrink(f);const r=await S.assets.upload(b);o.photos[ph][area]=[...(o.photos[ph][area]||[]),r.id];n++;save('orders',o)}catch(err){toast('Foto fehlgeschlagen: '+(err.message||err.code||err))}}
+ if(cur===o&&box.isConnected)paintPhotos(box,o);if(n)toast(n+' Foto'+(n>1?'s':'')+' gespeichert.')}
+$('#fcam').onchange=onFiles;$('#fgal').onchange=onFiles;
+function lightbox(id,onDel){const ov=h('div',{class:'ov light',onclick:e=>{if(e.target===ov)ov.remove()}});const del=h('button',{class:'bad'},'Foto löschen');let armed=false;del.onclick=()=>{if(!armed){armed=true;del.textContent='Wirklich? Nochmal tippen';return}ov.remove();onDel()};ov.append(h('img',{src:photoUrl(id),alt:'Foto'}),h('div',{class:'row'},h('button',{onclick:()=>ov.remove()},'Schließen'),del));document.body.append(ov)}
+function ask(title,ph){return new Promise(res=>{const inp=h('input',{type:'text',placeholder:ph});const ov=h('div',{class:'ov'},h('div',{class:'box'},h('h2',{style:'margin:0 0 10px;font-size:16px'},title),inp,h('div',{class:'row',style:'margin-top:12px;justify-content:flex-end'},h('button',{onclick:()=>{ov.remove();res(null)}},'Abbrechen'),h('button',{class:'pri',onclick:()=>{ov.remove();res(inp.value.trim())}},'Speichern'))));document.body.append(ov);setTimeout(()=>inp.focus(),50)})}
+function carSketch(o,box){const wrap=h('div');o.damages=o.damages||[];const D=o.damages.filter(d=>d.phase===phase);
+ const car=h('div',{class:'car'});car.innerHTML='<svg viewBox="0 0 200 400" role="img" aria-label="Fahrzeug von oben"><g fill="none" stroke="currentColor" stroke-width="3" opacity=".75"><rect x="48" y="14" width="104" height="372" rx="46"/><path d="M60 110 Q100 90 140 110 L134 150 L66 150 Z"/><path d="M66 250 L134 250 L140 300 Q100 316 60 300 Z"/><rect x="66" y="156" width="68" height="88" rx="10" opacity=".6"/><rect x="30" y="70" width="14" height="46" rx="5"/><rect x="156" y="70" width="14" height="46" rx="5"/><rect x="30" y="284" width="14" height="46" rx="5"/><rect x="156" y="284" width="14" height="46" rx="5"/></g><text x="100" y="8" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">Front</text><text x="100" y="398" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">Heck</text></svg>';
+ D.forEach((d,i)=>car.append(h('div',{class:'pin',style:'left:'+d.x+'%;top:'+d.y+'%'},i+1)));
+ car.onclick=async e=>{const r=car.getBoundingClientRect();const x=Math.round((e.clientX-r.left)/r.width*1000)/10,y=Math.round((e.clientY-r.top)/r.height*1000)/10;const t=await ask(phase==='pickup'?'Vorhandener Schaden an dieser Stelle':'Neuer Schaden an dieser Stelle','z. B. Kratzer, ca. 5 cm');if(t===null)return;o.damages.push({phase,x,y,text:t||'Schaden'});save('orders',o);paintPhotos(box,o)};
+ const list=h('div',{style:'margin-top:10px'},D.map((d,i)=>h('div',{class:'row',style:'margin-bottom:6px'},h('span',{class:'pin',style:'position:static;margin:0'},i+1),h('div',{class:'grow'},d.text),h('button',{class:'sm bad',onclick:()=>{o.damages=o.damages.filter(x=>x!==d);save('orders',o);paintPhotos(box,o)}},'✕'))));
+ wrap.append(h('h2',{style:'margin-top:8px'},phase==='pickup'?'Vorhandene Schäden':'Neue Schäden bei Rückgabe'),h('div',{class:'mut',style:'text-align:center;margin-bottom:6px'},'Auf die Skizze tippen, um eine Stelle zu markieren.'),car,D.length?list:h('div',{class:'mut',style:'text-align:center;margin-top:8px'},'Keine Markierungen.'));return wrap}
+
+/* ---------- Unterschrift im Vollbild ---------- */
+function signPad(title){return new Promise(res=>{try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ const cv=h('canvas');const ov=h('div',{class:'signov'});const done=v=>{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}ov.remove();res(v)};
+ const clear=h('button',{},'Löschen'),cancel=h('button',{},'Abbrechen'),ok=h('button',{class:'pri'},'Fertig');
+ ov.append(h('div',{class:'bar'},h('b',{},title),clear,cancel,ok),cv,h('div',{class:'line'}),h('div',{class:'hint'},'Bitte hier unterschreiben'));document.body.append(ov);
+ const ctx=cv.getContext('2d');let drawing=false,lx=0,ly=0,box=null;
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);ctx.lineWidth=3.5*d;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#111';box=null};
+ requestAnimationFrame(size);
+ const pos=e=>{const r=cv.getBoundingClientRect(),k=cv.width/r.width;return [(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
+ cv.addEventListener('pointerdown',e=>{drawing=true;[lx,ly]=pos(e);cv.setPointerCapture(e.pointerId);ctx.beginPath();ctx.arc(lx,ly,1.2,0,7);ctx.fill();grow(lx,ly);e.preventDefault()});
+ cv.addEventListener('pointermove',e=>{if(!drawing)return;const [x,y]=pos(e);ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(x,y);ctx.stroke();lx=x;ly=y;grow(x,y);e.preventDefault()});
+ const up=()=>{drawing=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ function grow(x,y){if(!box)box={a:x,b:y,c:x,d:y};else{box.a=Math.min(box.a,x);box.b=Math.min(box.b,y);box.c=Math.max(box.c,x);box.d=Math.max(box.d,y)}}
+ clear.onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);box=null};cancel.onclick=()=>done(null);
+ ok.onclick=()=>{if(!box||(box.c-box.a<20&&box.d-box.b<20)){toast('Bitte zuerst unterschreiben.');return}const p=14,sx=Math.max(0,box.a-p),sy=Math.max(0,box.b-p),sw=Math.min(cv.width-sx,box.c-box.a+2*p),sh=Math.min(cv.height-sy,box.d-box.b+2*p);const k=Math.min(1,700/sw);const o=document.createElement('canvas');o.width=Math.round(sw*k);o.height=Math.round(sh*k);o.getContext('2d').drawImage(cv,sx,sy,sw,sh,0,0,o.width,o.height);done(o.toDataURL('image/png'))}})}
+
+/* ---------- PDF ---------- */
+let pdfLib=null;function loadPdf(){if(pdfLib)return pdfLib;pdfLib=new Promise((ok,no)=>{if(window.jspdf)return ok(window.jspdf);const s=document.createElement('script');s.src='jspdf.umd.min.js';s.onload=()=>ok(window.jspdf);s.onerror=()=>{pdfLib=null;no(new Error('PDF-Bibliothek nicht ladbar'))};document.head.append(s)});return pdfLib}
+async function savePdf(doc,name){if(!S.dl){toast('PDF-Speichern ist hier nicht verfügbar.');return}try{await S.dl.save({filename:name,data:doc.output('blob')});toast('PDF gespeichert.')}catch(e){dlErr(e)}}
+async function pdfInvoice(o){let J;try{J=await loadPdf()}catch(e){toast(e.message);return}const c=custOf(o);const doc=new J.jsPDF({unit:'mm',format:'a4'});const G=[102,102,102],K=[26,26,26];
+ const T=(s,x,y,sz=9,b=false,col=K,al='left')=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(sz);doc.setTextColor(...col);doc.text(String(s),x,y,{align:al})};
+ try{doc.addImage(LOGO,'PNG',20,12,20,20)}catch(e){}
+ T('nk-detailing',44,22,17,true);T('Fahrzeugaufbereitung Schwerin',44,28,9,false,G);
+ ['Piet Noack','Neue Gartenstadt 10','19061 Schwerin','Tel. 0176 79556986','kontakt@nk-detailing.de','nk-detailing.de'].forEach((s,i)=>T(s,190,14+i*4.2,8.5,false,G,'right'));
+ doc.setDrawColor(34);doc.setLineWidth(.5);doc.line(20,44,190,44);
+ T('nk-detailing · Piet Noack · Neue Gartenstadt 10 · 19061 Schwerin',20,54,7,false,G);doc.setDrawColor(190);doc.setLineWidth(.2);doc.line(20,55.5,105,55.5);
+ let y=62;T(c.name||'',20,y,10.5,true);for(const l of String(c.address||'').split(/\n|,\s*(?=\d{5})/)){y+=5;T(l.trim(),20,y,10)}
+ const det=[['Rechnungsnummer',o.invoiceNo],['Rechnungsdatum',fd(o.invoiceDate)],['Leistungsdatum',fd(o.date)],['Fahrzeug',o.vehicle||''],['Kennzeichen',o.plate||'']];det.forEach(([a,b],i)=>{T(a,125,62+i*6,8.5,false,G);T(b,190,62+i*6,9.5,true,K,'right')});
+ T('Rechnung',20,104,20,true);T('Für die folgenden Leistungen erlaube ich mir, Ihnen zu berechnen:',20,112,9.5);
+ doc.setFillColor(238);doc.rect(20,117,170,8,'F');T('Pos.',22,122.3,8.5,true);T('Leistung',34,122.3,8.5,true);T('Betrag (EUR)',188,122.3,8.5,true,K,'right');
+ y=125;lines(o).forEach((l,i)=>{const w=doc.splitTextToSize(l[0],115);const h0=Math.max(10,w.length*4.6+5);T(String(i+1),22,y+6.5,9.5);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...K);doc.text(w,34,y+6.5);T(eurP(l[1]).replace(' EUR',''),188,y+6.5,9.5,false,K,'right');y+=h0;doc.setDrawColor(200);doc.line(20,y,190,y)});
+ const dsc=+(o.disc&&o.disc.amount)||0;if(dsc){T('Rabatt'+(o.disc.text?': '+o.disc.text:''),34,y+6.5,9.5);T('-'+eurP(dsc).replace(' EUR',''),188,y+6.5,9.5,false,K,'right');y+=10;doc.line(20,y,190,y)}
+ doc.setDrawColor(34);doc.setLineWidth(.5);doc.line(120,y+3,190,y+3);T('Gesamtbetrag',120,y+10,11,true);T(eurP(total(o)),190,y+10,11,true,K,'right');doc.line(120,y+13,190,y+13);
+ y+=22;T('Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.',20,y,8.5,false,G);y+=12;T('Zahlung',20,y,10,true);y+=7;
+ if(o.pay==='bar')T('Der Betrag wurde am '+fd(o.paidOn||o.invoiceDate)+' bar bezahlt und dankend erhalten.',20,y,9.5);
+ else if(o.pay==='ueberweisung')T('Der Betrag wurde am '+fd(o.paidOn||o.invoiceDate)+' per Überweisung bezahlt. Vielen Dank.',20,y,9.5);
+ else{const d=new Date((o.invoiceDate||today())+'T12:00:00');d.setDate(d.getDate()+7);const due=d.getDate().toString().padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();T('Bitte überweisen Sie den Gesamtbetrag bis zum '+due+' ohne Abzug an:',20,y,9.5);T('Kontoinhaber: Piet Noack   ·   IBAN: DE66 1307 0405 0089 9989 00',20,y+6,9.5);T('Verwendungszweck: '+o.invoiceNo,20,y+12,9.5);y+=12}
+ T('Vielen Dank für Ihren Auftrag und Ihr Vertrauen!',20,y+14,10,true);
+ doc.setDrawColor(190);doc.setLineWidth(.2);doc.line(20,276,190,276);
+ T('nk-detailing · Inhaber Piet Noack',20,281,7.5,false,G);T('Neue Gartenstadt 10, 19061 Schwerin',20,284.5,7.5,false,G);T('Steuernummer: 090/253/06837',105,281,7.5,false,G,'center');T('Kleinunternehmer gem. § 19 UStG',105,284.5,7.5,false,G,'center');T('IBAN DE66 1307 0405 0089 9989 00',190,281,7.5,false,G,'right');T('kontakt@nk-detailing.de · nk-detailing.de',190,284.5,7.5,false,G,'right');
+ await savePdf(doc,'Rechnung_'+o.invoiceNo+'_'+(c.name||'Kunde').replace(/[^A-Za-z0-9ÄÖÜäöüß]+/g,'_')+'.pdf')}
+
+async function pdfProtocol(o){let J;try{J=await loadPdf()}catch(e){toast(e.message);return}const c=custOf(o);const doc=new J.jsPDF({unit:'mm',format:'a4'});let y=18,pg=1;const K=[26,26,26],G=[102,102,102];
+ const foot=()=>{doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...G);doc.text('nk-detailing · Piet Noack · Auftrag, Fahrerlaubnis und Übergabeprotokoll',20,288);doc.text('Seite '+pg,190,288,{align:'right'})};
+ const need=n=>{if(y+n>278){foot();doc.addPage();pg++;y=18}};
+ const H=(s)=>{need(14);y+=4;doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor(...K);doc.text(s,20,y);y+=6};
+ const Pp=(s,sz=9.5,ind=0)=>{doc.setFont('helvetica','normal');doc.setFontSize(sz);doc.setTextColor(...K);const w=doc.splitTextToSize(s,170-ind);need(w.length*4.6+2);doc.text(w,20+ind,y);y+=w.length*4.6+2};
+ const R=(a,b)=>{const w=doc.splitTextToSize(String(b||'–'),108);const hh=Math.max(8,w.length*4.6+4);need(hh);doc.setDrawColor(160);doc.setLineWidth(.2);doc.rect(20,y,62,hh);doc.rect(82,y,108,hh);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...K);doc.text(doc.splitTextToSize(a,58),22,y+5.4);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(w,84,y+5.4);y+=hh};
+ const X=b=>b?'[x] ':'[  ] ';
+ doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(...K);doc.text('Auftrag, Fahrerlaubnis und Übergabeprotokoll',20,y);y+=6;Pp('nk-detailing · Piet Noack · Neue Gartenstadt 10, 19061 Schwerin · 0176 79556986 · kontakt@nk-detailing.de',8.5);
+ H('1. Kunde und Fahrzeug');R('Name Kunde',c.name);R('Anschrift',c.address);R('Telefon',c.phone);R('Fahrzeug (Marke, Modell)',o.vehicle);R('Amtliches Kennzeichen',o.plate);R('Kunde ist Halter',o.halter?'ja':'nein (Vollmacht des Halters beigelegt)');R('Datum, Uhrzeit, Ort der Abholung',fd(o.date)+', '+o.time+' Uhr, '+(o.place||''));
+ H('2. Leistung');lines(o).forEach(l=>Pp('[x] '+l[0]+'   '+eurP(l[1])));if(+(o.disc&&o.disc.amount))Pp('Rabatt'+(o.disc.text?' ('+o.disc.text+')':'')+':  -'+eurP(o.disc.amount));Pp('Festpreis: '+eurP(total(o))+' (Kleinunternehmer nach § 19 UStG, keine Umsatzsteuer ausgewiesen)');y+=1;
+ Pp(X(o.agb)+'Ich habe die AGB und die Widerrufsbelehrung vor Vertragsschluss erhalten, gelesen und akzeptiert.');
+ Pp(X(o.vorzeitig)+'Ich verlange ausdrücklich, dass nk-detailing vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass mein Widerrufsrecht erlischt, sobald die Leistung vollständig erbracht ist. Widerrufe ich vorher, schulde ich einen anteiligen Betrag für die bis dahin erbrachte Leistung.');
+ Pp(X(o.foto)+'Fotos meines Fahrzeugs dürfen ohne erkennbares Kennzeichen zu Werbezwecken (z. B. Instagram) verwendet werden. (freiwillig)');
+ H('3. Fahrerlaubnis');Pp(X(o.fahr)+TXT_FAHR);
+ H('4. Versicherung und Haftung');TXT_HAFT.forEach(t=>Pp('- '+t));
+ const ph=(k,t)=>{const M=(o.ph&&o.ph[k])||{};const n=Object.values((o.photos&&o.photos[k])||{}).reduce((a,x)=>a+x.length,0);return {M,n}};
+ H('5. Zustand bei Abholung');{const {M,n}=ph('pickup');R('Kilometerstand',M.km);R('Tankstand',M.tank);const dm=(o.damages||[]).filter(d=>d.phase==='pickup');R('Vorhandene Schäden und Mängel',dm.length?dm.map((d,i)=>(i+1)+'. '+d.text).join('\n'):'keine genannt');R('Fotos erstellt',n?'ja ('+n+' Fotos)':'nein');R('Sonstiges',M.text)}
+ y+=3;Pp(TXT_ZUSTAND,9);
+ const sig=(img,label)=>{need(34);y+=2;if(img){try{const p=doc.getImageProperties(img);const w=Math.min(60,p.width/p.height*20),hh=w/(p.width/p.height);doc.addImage(img,'PNG',20,y,w,hh>22?22:hh)}catch(e){}}doc.setDrawColor(40);doc.setLineWidth(.3);doc.line(20,y+24,95,y+24);doc.line(110,y+24,185,y+24);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...G);doc.text(label,20,y+28);doc.text('Unterschrift Piet Noack',110,y+28);y+=34};
+ sig(o.sigP,'Unterschrift Kunde, '+fd(o.date));
+ H('6. Zustand bei Rückgabe');{const {M,n}=ph('return');R('Kilometerstand',M.km);const dm=(o.damages||[]).filter(d=>d.phase==='return');R('Neue Schäden oder Beanstandungen',dm.length||M.text?[...dm.map((d,i)=>(i+1)+'. '+d.text),M.text].filter(Boolean).join('\n'):'keine');R('Fotos erstellt',n?'ja ('+n+' Fotos)':'nein');R('Zahlung',o.pay==='bar'?'bar':o.pay==='ueberweisung'?'Überweisung':'Rechnung (Überweisung innerhalb von 7 Tagen)')}
+ y+=3;Pp('Ich habe das Fahrzeug gereinigt und gepflegt zurückerhalten und den Zustand geprüft.');sig(o.sigR,'Unterschrift Kunde');
+ Pp('Es gelten zusätzlich die AGB von nk-detailing. Die Widerrufsbelehrung wurde ausgehändigt.',8.5);foot();
+ await savePdf(doc,'Protokoll_'+fd(o.date).replace(/\./g,'-')+'_'+(c.name||'Kunde').replace(/[^A-Za-z0-9ÄÖÜäöüß]+/g,'_')+'.pdf')}
+
+/* ---------- Start ---------- */
+(async()=>{
+ let t=setTimeout(()=>{if(!S.loaded.c||!S.loaded.o)toast('Daten noch nicht erreichbar …')},10000);
+ try{S.db=await NK.open();S.assets=NK.assets;S.dl=NK.dl}catch(e){toast('Speicher nicht verfügbar: '+(e.message||e))}
+ if(!S.db){render();return}
+ const first=()=>{if(S.loaded.c&&S.loaded.o){clearTimeout(t);render()}};
+ S.db.collection('customers').onSnapshot(s=>{const ids=new Set();for(const d of s.docs){ids.add(d.id);if(!(curC&&curC.id===d.id)&&!fns['customers/'+d.id])S.cust.set(d.id,{...d.data(),id:d.id})}for(const k of [...S.cust.keys()])if(!ids.has(k)&&!fns['customers/'+k]&&s.metadata&&!s.metadata.fromCache)S.cust.delete(k);const f=!S.loaded.c;S.loaded.c=true;if(f)first();else if(S.view.n==='customers'||S.view.n==='orders')render()},e=>toast('Lesefehler: '+(e.code||e.message)));
+ S.db.collection('orders').onSnapshot(s=>{const ids=new Set();for(const d of s.docs){ids.add(d.id);if(!(cur&&cur.id===d.id)&&!fns['orders/'+d.id])S.ord.set(d.id,{...d.data(),id:d.id})}for(const k of [...S.ord.keys()])if(!ids.has(k)&&!fns['orders/'+k]&&s.metadata&&!s.metadata.fromCache)S.ord.delete(k);const f=!S.loaded.o;S.loaded.o=true;if(f)first();else if(S.view.n==='customers'||S.view.n==='orders')render()},e=>toast('Lesefehler: '+(e.code||e.message)));
+ try{const hot=window.claude&&window.claude.hot;if(hot&&hot.ready)hot.ready(d=>{if(d&&d.view&&d.view.n)S.view=d.view})}catch(e){}
+})();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
